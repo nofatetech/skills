@@ -17,6 +17,7 @@ Done when `./render.sh cow` ends with `render.sh: done` and the log says `tts=on
 
 1. **Write** `episodes/<name>.md`. Copy the shape of an existing episode (`episodes/cow.md` is short; `episodes/promo_vids1.md` uses moods and `style:`). Pick from what exists:
    - cast: character ids in `universes/*/characters/` (`cast: { alias: id }` in frontmatter)
+   - captions: `captions: roles` labels lines with the script alias (`store_owner:` → "Store owner:"), for one character playing named roles; `off` drops the name; default `names` (the character's name).
    - directives: the `match verb` in `_normalize()` of `domains/script/script_parser.gd`
    - `[sfx: …]` and `[music: …]` names: `SFX` / `MUSIC` in `domains/audio/audio_library.gd` (procedural placeholders)
    - `{mood: …}` on a `## Scene:` line: `domains/mood/mood_library.gd`
