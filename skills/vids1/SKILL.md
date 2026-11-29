@@ -17,6 +17,7 @@ Done when `./render.sh cow` ends with `render.sh: done` and the log says `tts=on
 
 1. **Write** `episodes/<name>.md`. Copy the shape of an existing episode (`episodes/cow.md` is short; `episodes/promo_vids1.md` uses moods and `style:`). Pick from what exists:
    - cast: character ids in `universes/*/characters/` (`cast: { alias: id }` in frontmatter)
+   - data: `data: { orders: orders.csv, kpi: kpi.json }` (next to the episode or in `data/`) and `vars: { client: "Acme" }` make a template: `{{kpi.sales | money}}`, `{{orders.count}}`, `{{orders.sum:qty | comma}}`, and on their own lines `{{#each orders where status=late sort qty desc limit 3}} … {{/each}}` / `{{#if kpi.rate >= 0.9}} … {{else}} … {{/if}}`; filters int, round:N, comma, money, pct (0.82 → 82%), upper, lower, words (dock_2 → dock 2). Directives can use data too (`[move: truck to {{dock}}]`). `--check` lists the data and fails on unknown names. Example: `episodes/yard_report_demo.md`.
    - captions: `captions: roles` labels lines with the script alias (`store_owner:` → "Store owner:"), for one character playing named roles; `off` drops the name; default `names` (the character's name).
    - directives: the `match verb` in `_normalize()` of `domains/script/script_parser.gd`
    - `[sfx: …]` and `[music: …]` names: `SFX` / `MUSIC` in `domains/audio/audio_library.gd` (procedural placeholders)
