@@ -18,6 +18,8 @@ echo "size:     $size, ${dur%.*}s ($(printf '%.1f' "$dur") s)"
 if [[ -n "$audio" ]]; then
   ffmpeg -nostats -i "$v" -af volumedetect -f null - 2>&1 \
     | sed -nE 's/.*(mean_volume|max_volume): (.*)/\1: \2/p' | sed 's/^/audio:    /'
+  ffmpeg -nostats -i "$v" -af ebur128 -f null - 2>&1 \
+    | sed -nE 's/^ +I: +(.*)/loudness: \1 (render.sh targets -16 LUFS)/p' | tail -1 | sed 's/^/audio:    /'
 else
   echo "audio:    NONE (no audio stream)"
 fi
