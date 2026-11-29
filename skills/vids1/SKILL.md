@@ -21,8 +21,9 @@ Done when `./render.sh cow` ends with `render.sh: done` and the log says `tts=on
    - `[sfx: …]` and `[music: …]` names: `SFX` / `MUSIC` in `domains/audio/audio_library.gd` (procedural placeholders)
    - `{mood: …}` on a `## Scene:` line: `domains/mood/mood_library.gd`
    - `style:`: `BUILTIN` in `domains/style/style_library.gd`, or `universes/<u>/styles/<id>.tres`
+   - 3D: `stage: 3d` + `set: <id>` (a folder in `sets/`; without `set:` the first scene's `location — time` picks it, else a grey void set). Marks and camera setups are the `Marks/` and `Setups/` children of `sets/<id>/set.tscn`. Any 2D episode also renders in 3D with `--stage 3d`. Scenes may use sluglines (`## INT. KITCHEN — NIGHT`); `> …` lines are action for the reader, never spoken. Plan and what is built: `docs/plan-3d.md`.
    Lines are `alias: (emote) text`. The `(emote)` is kept out of captions and speech but not rendered yet; delivery (voice speed, expressiveness, colors) comes from the scene's `{mood: …}`, so put a line that needs a different tone in a scene with that mood. Dialogue is the clock, so time everything relative to lines and `[wait: s]`, never absolute seconds. Set `language:` (`en`/`es`) to match the cast's voices.
-2. **Render** — `./render.sh <name> [style] [--lang <code>]` → `output/<name>[_<style>].mp4`. It needs a display (`xvfb-run` is used when there is none); a Godot window flashes during the render. Done when it prints `render.sh: done` with no `WARNING: Directive not yet supported` lines (each one is a directive that silently did nothing: rewrite it with a supported verb).
+2. **Render** — `./render.sh <name> [style] [--lang <code>] [--stage 2d|3d]` → `output/<name>[_<stage>][_<style>].mp4` (the stage suffix only when `--stage` is given). 3D renders run at about 7% of real time. It needs a display (`xvfb-run` is used when there is none); a Godot window flashes during the render. Done when it prints `render.sh: done` with no `WARNING: Directive not yet supported` lines (each one is a directive that silently did nothing: rewrite it with a supported verb).
 3. **Check** — `<this skill's folder>/scripts/inspect.sh output/<name>.mp4`, then Read the `_sheet.png` it writes. The check is on the final file: every re-render (even a one-line edit) gets a fresh `inspect.sh` run and sheet read. Done when every one of these holds for the file you hand over:
    - size matches the style (wide 1280×720, vertical 1080×1920, square 1080×1080)
    - audio present, `max_volume` near 0 dB, `mean_volume` above about −30 dB
@@ -30,6 +31,8 @@ Done when `./render.sh cow` ends with `render.sh: done` and the log says `tts=on
 4. Report the MP4 path and duration. To publish it, hand the MP4 to the `shopify-publish` skill's `upload`.
 
 ## Gotchas
+- 3D needs Forward+; `render.sh` and the Studio dock add `--rendering-method forward_plus` for 3D episodes. A 3D episode launched any other way renders with flat lighting.
+- New set assets: `tools/polyhaven.py model|texture|hdri <id> sets/<set>/assets` (CC0, writes LICENSE.txt), then `godot --headless --path . --import`. This repo is public: commit only CC0/CC-BY assets.
 - `--headless` renders give 0-byte video (the dummy renderer can't draw). Audio-only work can run headless.
 - A freshly added `class_name` is unknown to a headless run until the editor rescans: `preload()` the script by path instead, or the run fails to parse and hangs.
 - Movie Maker bakes the resolution at launch, which is why `render.sh` writes `override.cfg` before starting. A leftover `override.cfg` makes `render.sh` stop; delete it if no render is running.
