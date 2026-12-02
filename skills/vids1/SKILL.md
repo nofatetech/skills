@@ -5,7 +5,7 @@ description: Write, render, and check animated videos with Vids1, a Godot tool t
 
 # Vids1: Markdown script → video
 
-Vids1 lives in `Vids1/vids-1` of https://github.com/nofatetech/LeoLucasGame1. All paths below are relative to that folder. Its code is the source of truth for what a script can say; `docs/timeline-spec.md` describes the format but also lists planned verbs that are not built yet.
+Vids1 lives in https://github.com/nofatetech/vids1 (moved from LeoLucasGame1 in Dec 2026). All paths below are relative to that repo. Its code is the source of truth for what a script can say; `docs/timeline-spec.md` describes the format but also lists planned verbs that are not built yet.
 
 ## Setup (once per machine)
 Done when `./render.sh cow` ends with `render.sh: done` and the log says `tts=on`.
